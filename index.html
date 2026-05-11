@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khin Myo Htwe: The Eternal Bond</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pyidaungsu&display=swap');
+
+        body {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=1000');
+            background-size: cover;
+            background-position: center;
+            font-family: 'Pyidaungsu', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #2d3436;
+        }
+
+        #game-window {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            max-width: 700px;
+            width: 95%;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.3);
+            text-align: center;
+        }
+
+        h1 { color: #d63031; font-size: 1.8rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+
+        #story-display {
+            font-size: 1.15rem;
+            line-height: 2;
+            margin: 25px 0;
+            text-align: justify;
+            height: 300px;
+            overflow-y: auto;
+            padding: 15px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 15px;
+        }
+
+        .btn-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+        button {
+            background: #e17055;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover { background: #d63031; transform: scale(1.03); }
+
+        #status-bar {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-around;
+            font-size: 0.9rem;
+            color: #636e72;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+
+        .heart { color: #d63031; }
+    </style>
+</head>
+<body>
+
+<div id="game-window">
+    <h1 id="title">The Eternal Bond</h1>
+    <div id="story-display">ခင်မျိုးထွေးနဲ့ မင်းရဲ့ ကံကြမ္မာကို ဒီမှာ စတင်လိုက်ပါ။</div>
+    <div class="btn-grid" id="action-btns">
+        <button onclick="chapter1()">ဇာတ်လမ်းကို အစမှ စတင်မည်</button>
+    </div>
+    <div id="status-bar">
+        <span>❤️ Love: <span id="pts">0</span></span>
+        <span>📖 <span id="chapter">Intro</span></span>
+    </div>
+</div>
+
+<script>
+    let score = 0;
+    const story = document.getElementById('story-display');
+    const btns = document.getElementById('action-btns');
+    const ptsEl = document.getElementById('pts');
+    const chEl = document.getElementById('chapter');
+
+    function next(text, chapter, options) {
+        story.innerHTML = text;
+        chEl.innerText = chapter;
+        btns.innerHTML = '';
+        options.forEach(o => {
+            const b = document.createElement('button');
+            b.innerText = o.text;
+            b.onclick = () => {
+                score += (o.pts || 0);
+                ptsEl.innerText = score;
+                o.fn();
+            };
+            btns.appendChild(b);
+        });
+        story.scrollTop = 0;
+    }
+
+    function chapter1() {
+        next(
+            "တက္ကသိုလ်ကျောင်းရဲ့ မိုးရေစက်တွေကြားမှာ ခင်မျိုးထွေးက ထီးတစ်လက်နဲ့ ရပ်နေတယ်။ သူက မင်းကိုကြည့်ပြီး 'နင်ကတော့ အမြဲပဲ၊ ထီးမပါဘဲ လျှောက်သွားနေတုန်းလား' လို့ ပြုံးစစနဲ့ မေးတယ်။ သူက သူ့ရဲ့ထီးအောက်ကို မင်းကို လာခဲ့ဖို့ လက်ဟန်ပြလိုက်တယ်။",
+            "Chapter 1: Rain & Memories",
+            [
+                { text: "သူ့ထီးအောက်ကို အမြန်ပြေးဝင်ပြီး နီးနီးကပ်ကပ် ရပ်လိုက်မယ်", pts: 20, fn: chapter2 },
+                { text: " 'နင်နဲ့တူတူ ဆောင်းချင်လို့ မပါလာတာ' လို့ နောက်လိုက်မယ်", pts: 25, fn: chapter2 },
+                { text: " 'ရပါတယ်၊ ငါက မိုးရေထဲ လမ်းလျှောက်ရတာ ကြိုက်လို့' လို့ ငြင်းမယ်", pts: 5, fn: chapter2 }
+            ]
+        );
+    }
+
+    function chapter2() {
+        next(
+            "ထီးလေးတစ်လက်အောက်မှာ နှစ်ယောက်သား လမ်းလျှောက်လာရင်း ခင်မျိုးထွေးရဲ့ ပုခုံးလေးက မင်းရဲ့ပုခုံးနဲ့ ထိမိနေတယ်။ သူက တိုးတိုးလေးပြောတယ် 'ငါတို့ ဒီလိုမျိုး အချိန်တွေ အမြဲရှိနေရင် ကောင်းမှာပဲနော်' တဲ့။ မင်းရဲ့ ရင်ခုန်သံတွေက အပြင်ကိုတောင် ထွက်လာမတတ်ပါပဲ။",
+            "Chapter 2: Close Distance",
+            [
+                { text: "သူ့ရဲ့ လက်ကလေးကို အမှတ်မထင် ဆုပ်ကိုင်လိုက်မယ်", pts: 30, fn: chapter3 },
+                { text: " 'ငါလည်း အမြဲ ဒီလိုပဲ ဖြစ်စေချင်တာ' လို့ တိုးတိုးလေး ပြန်ပြောမယ်", pts: 25, fn: chapter3 },
+                { text: " 'နင်ကတော့ ကလေးဆန်နေတုန်းပဲ' လို့ ရယ်မောလိုက်မယ်", pts: 10, fn: chapter3 }
+            ]
+        );
+    }
+
+    function chapter3() {
+        next(
+            "နောက်တစ်ပတ်မှာ ခင်မျိုးထွေးဆီက ဖုန်းလာတယ်။ သူက ငိုသံပါပါနဲ့ 'ငါ့အိမ်က ငါ့ကို တခြားတစ်ယောက်နဲ့ လက်ထပ်ဖို့ စီစဉ်နေကြပြီ' တဲ့။ မင်းရဲ့ ကမ္ဘာကြီးတစ်ခုလုံး ပြိုလဲသွားသလို ခံစားလိုက်ရတယ်။",
+            "Chapter 3: Broken Heart",
+            [
+                { text: " 'ချက်ချင်း လာခဲ့မယ်၊ ဘယ်မှမသွားဘဲ စောင့်နေ' ", pts: 20, fn: chapter4 },
+                { text: " 'နင်ရော သူ့ကို ချစ်လို့လား' လို့ မေးခွန်းထုတ်မယ် ", pts: 15, fn: chapter4 },
+                { text: " 'နင် ပျော်ရင် ငါလည်း ကျေနပ်ပါတယ်' လို့ ဝမ်းနည်းစွာ ပြောမယ် ", pts: -20, fn: chapter4 }
+            ]
+        );
+    }
+
+    function chapter4() {
+        next(
+            "ခင်မျိုးထွေးနဲ့ ပန်းခြံထဲမှာ ဆုံကြတယ်။ သူက မင်းကို ဖက်ပြီး ငိုနေရှာတယ်။ 'ငါ့ကို တစ်ခုခု ပြောပါဦး၊ နင် ငါ့ကို မချစ်ဘူးလား' တဲ့။ ဒါက နောက်ဆုံး ရွေးချယ်မှု ဖြစ်နိုင်ပါတယ်။",
+            "Chapter 4: The Confession",
+            [
+                { text: "သူ့နဖူးလေးကို နမ်းပြီး 'ငါ့အသက်ထက် ပိုချစ်တယ်' လို့ ဖွင့်ပြောမယ်", pts: 40, fn: chapter5 },
+                { text: " 'ငါတို့ တူတူ ထွက်ပြေးကြမလား' လို့ အကြံပေးမယ် ", pts: 35, fn: chapter5 },
+                { text: " 'နင်က ငါ့ရဲ့ အချစ်ဆုံး သူငယ်ချင်းပါ' လို့ပဲ ပြောလိုက်မယ် ", pts: -50, fn: chapter5 }
+            ]
+        );
+    }
+
+    function chapter5() {
+        next(
+            "ရက်ပေါင်းများစွာ ကြိုးစားပြီးနောက် ခင်မျိုးထွေးရဲ့ မိဘတွေကို သွားတွေ့ဖို့ ဆုံးဖြတ်လိုက်တယ်။ သူတို့က မင်းကို သံသယမျက်လုံးတွေနဲ့ ကြည့်နေကြတယ်။ 'ငါ့သမီးကို ဘာကြောင့် ချစ်တာလဲ၊ နင်က သူ့ကို ဘယ်လို ထားမှာလဲ' တဲ့။",
+            "Chapter 5: Family Meeting",
+            [
+                { text: " 'သူမပါရင် ကျွန်တော့်ဘဝက အဓိပ္ပါယ် မရှိလို့ပါ' လို့ ရိုးသားစွာ ဖြေမယ်", pts: 30, fn: chapter6 },
+                { text: " 'ကျွန်တော့်မှာ ရှိသမျှ အားလုံးနဲ့ သူ့ကို ပျော်အောင် ထားပါ့မယ်' ", pts: 35, fn: chapter6 },
+                { text: " 'ကျွန်တော်တို့က သူငယ်ချင်းတွေပါ' လို့ လိမ်ပြောလိုက်မယ် ", pts: -40, fn: chapter6 }
+            ]
+        );
+    }
+
+    function chapter6() {
+        next(
+            "နောက်ဆုံးတော့ ခင်မျိုးထွေးရဲ့ မိဘတွေက သဘောတူလိုက်ကြပြီ။ ဒါပေမယ့် ခင်မျိုးထွေးက မင်းကို စမ်းသပ်ချင်နေတုန်းပဲ။ 'ငါက ရုပ်ဆိုးသွားရင်ရော၊ နင် ငါ့ကို ချစ်နေဦးမှာလား' တဲ့။",
+            "Chapter 6: The Test of Time",
+            [
+                { text: " 'နင့်ရဲ့ စိတ်ထားလေးကို ငါက ချစ်တာပါ' ", pts: 25, fn: chapter7 },
+                { text: " 'နင် ဘယ်လိုပဲ ဖြစ်နေဖြစ်နေ ငါ့အတွက်တော့ အလှဆုံးပဲ' ", pts: 30, fn: chapter7 },
+                { text: " (စကားအစား သူ့ကို နွေးထွေးစွာ ဖက်ထားပေးမယ်) ", pts: 35, fn: chapter7 }
+            ]
+        );
+    }
+
+    function chapter7() {
+        next(
+            "မင်္ဂလာဆောင်ဖို့ ပြင်ဆင်နေတဲ့ ညမှာ ခင်မျိုးထွေးက မင်းဆီ စာတစ်စောင် ပို့လာတယ်။ 'ငါတို့ ရွေးချယ်ခဲ့တာ မှန်ရဲ့လား... နင် နောင်တရမှာကို ငါ ကြောက်တယ်' တဲ့။",
+            "Chapter 7: Night of Doubts",
+            [
+                { text: "သူ့ဆီ ချက်ချင်း ဖုန်းဆက်ပြီး အားပေးစကား ပြောမယ်", pts: 20, fn: chapter8 },
+                { text: "သူ့အိမ်ရှေ့အထိ သွားပြီး 'ငါ့ဘဝရဲ့ အမှန်ကန်ဆုံး ရွေးချယ်မှုက နင်ပါ' လို့ အော်ပြောမယ်", pts: 40, fn: chapter8 },
+                { text: " 'နင် အရမ်း စဉ်းစားမနေပါနဲ့၊ အိပ်လိုက်တော့' လို့ ပြောမယ် ", pts: 5, fn: chapter8 }
+            ]
+        );
+    }
+
+    function chapter8() {
+        next(
+            "မင်္ဂလာပွဲနေ့ ရောက်လာပြီ။ ခင်မျိုးထွေးက သတို့သမီး ဝတ်စုံလေးနဲ့ အရမ်းကို လှနေတယ်။ မင်း သူ့လက်ကို ကိုင်ပြီး ဘုရားကျောင်းထဲ ဝင်လာတဲ့အခါ သူက မင်းနားနား ကပ်ပြီး 'ငါ့ကို ထာဝရ လက်တွဲထားပေးပါ' လို့ တိုးတိုးလေး တောင်းဆိုတယ်။",
+            "Chapter 8: The Wedding Day",
+            [
+                { text: " 'ဘယ်တော့မှ လက်လွှတ်မှာ မဟုတ်ဘူး' လို့ ကတိပေးမယ် ", pts: 30, fn: finalResult },
+                { text: "သူ့လက်ကို ပိုတင်းတင်း ဆုပ်ကိုင်လိုက်မယ်", pts: 25, fn: finalResult }
+            ]
+        );
+    }
+
+    function finalResult() {
+        let msg = "";
+        if (score >= 200) {
+            msg = "<b>Eternal Love Ending:</b> မင်းနဲ့ ခင်မျိုးထွေးဟာ တစ်ယောက်ကိုတစ်ယောက် အသက်ထက်မက ချစ်မြတ်နိုးစွာနဲ့ ထာဝရ လက်တွဲသွားကြပါတယ်။ ခင်မျိုးထွေးဟာ မင်းရဲ့ အချစ်ဦးဖြစ်သလို နောက်ဆုံးအချစ်လည်း ဖြစ်သွားပါပြီ။ ❤️✨";
+        } else if (score >= 100) {
+            msg = "<b>Happy Ending:</b> အခက်အခဲတွေ ရှိခဲ့ပေမယ့် နောက်ဆုံးမှာတော့ မင်းတို့နှစ်ယောက် ပေါင်းဖက်ခွင့် ရခဲ့ပါတယ်။ အချစ်က အောင်နိုင်ခဲ့ပါပြီ။ 🌹";
+        } else if (score >= 50) {
+            msg = "<b>Bittersweet Ending:</b> မင်းတို့နှစ်ယောက် လက်ထပ်ခဲ့ကြပေမယ့် အခင်မင်ပျက်မှာ ကြောက်တဲ့စိတ်တွေက ရှိနေတုန်းပါပဲ။ သူငယ်ချင်းလိုလို၊ ချစ်သူလိုလိုနဲ့ ဘဝကို ဆက်လျှောက်နေကြပါတယ်။ 🥀";
+        } else {
+            msg = "<b>Tragic Ending:</b> မင်းရဲ့ ရွေးချယ်မှုတွေက ခင်မျိုးထွေးကို နာကျင်စေခဲ့ပါတယ်။ သူက တခြားတစ်ယောက်နဲ့ လက်ထပ်သွားခဲ့ပြီး မင်းကတော့ နောင်တတွေနဲ့ ကျန်ရစ်ခဲ့ပါပြီ။ 💔";
+        }
+
+        next(msg, "The End", [
+            { text: "အစကနေ ပြန်ကစားမယ်", pts: -score, fn: chapter1 }
+        ]);
+    }
+</script>
+
+</body>
+</html>
+
